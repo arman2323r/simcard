@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface SimcardRepository extends JpaRepository<SimcardEntity,Long> {
-    public boolean existBySimcardId(Long SimcardId);
+    public boolean existsById(Long SimcardId);
 }

@@ -36,7 +36,7 @@ public class SaleServiceImpl implements SaleService {
             throw new IllegalArgumentException("اطلاعات فروش نامعتبر است.");
         }
 
-        if (!saleRepository.existBySaleId(saleDto.getId())) {
+        if (!saleRepository.existsById(saleDto.getId())) {
             throw new RuntimeException("اطلاعات فروش مورد نظر یافت نشد.");
         }
 
@@ -53,7 +53,7 @@ public class SaleServiceImpl implements SaleService {
             throw new IllegalArgumentException("اطلاعات فروش نامعتبر است.");
         }
 
-        if (!saleRepository.existBySaleId(id)) {
+        if (!saleRepository.existsById(id)) {
             throw new RuntimeException("اطلاعات فروش مورد نظر یافت نشد.");
         }
 

@@ -40,7 +40,7 @@ public class SimcardServiceImpl implements SimcardService {
             throw new IllegalArgumentException("سیمکارت نامعتبر است.");
         }
 
-        if (!simcardRepository.existBySimcardId(simcardDto.getId())) {
+        if (!simcardRepository.existsById(simcardDto.getId())) {
             throw new RuntimeException("سیمکارت مورد نظر یافت نشد.");
         }
 
@@ -56,7 +56,7 @@ public class SimcardServiceImpl implements SimcardService {
             throw new IllegalArgumentException("سیمکارت نامعتبر است.");
         }
 
-        if (!simcardRepository.existBySimcardId(id)) {
+        if (!simcardRepository.existsById(id)) {
             throw new RuntimeException("سیمکارت مورد نظر یافت نشد.");
         }
 

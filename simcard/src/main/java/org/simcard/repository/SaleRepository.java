@@ -13,5 +13,5 @@ import org.springframework.stereotype.Repository;
 public interface SaleRepository extends JpaRepository<SaleEntity , Long> {
     Page<SaleEntity> findByCustomerId(Long customerId , Pageable pageable);
 
-    public boolean existBySaleId(Long saleId);
+    public boolean existsById(Long saleId);
 }

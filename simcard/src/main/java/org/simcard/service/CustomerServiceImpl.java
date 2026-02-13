@@ -34,7 +34,7 @@ public class CustomerServiceImpl implements CustomerService {
             throw new IllegalArgumentException(" مشتری نامعتبر است.");
         }
 
-        if (!customerRepository.existByCusromerId(customerDto.getId())) {
+        if (!customerRepository.existsById(customerDto.getId())) {
             throw new RuntimeException("مشتری  مورد نظر یافت نشد.");
         }
 
@@ -51,7 +51,7 @@ public class CustomerServiceImpl implements CustomerService {
             throw new IllegalArgumentException(" مشتری نامعتبر است.");
         }
 
-        if (!customerRepository.existByCusromerId(id)) {
+        if (!customerRepository.existsById(id)) {
             throw new RuntimeException("مشتری مورد نظر یافت نشد");
         }
 
