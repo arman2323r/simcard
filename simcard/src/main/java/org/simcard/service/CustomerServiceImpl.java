@@ -22,6 +22,7 @@ public class CustomerServiceImpl implements CustomerService {
     @Transactional
     @Override
     public void save(CustomerDto customerDto) {
+        System.out.println(customerDto.getId());
        CustomerEntity customerEntity = customerMapper.toEntity(customerDto);
         customerRepository.save(customerEntity);
     }
