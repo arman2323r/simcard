@@ -9,12 +9,13 @@ import org.simcard.model.CustomerEntity;
 import org.simcard.model.SimcardEntity;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 public class SaleDto {
     private Long Id;
     private LocalDate SaleDate;
-    private Long finalprice;
-    private SimcardEntity simcard;
+    private Long totalPrice;
+    private List<SimcardEntity> simcards;
     private CustomerEntity customer;
 }

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simcards</title>
+
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Simcards List</h2>
+        <a th:href="@{/simcards/add}" class="btn btn-success">Add Simcard</a>
+    </div>
+
+
+    <div class="card shadow p-3">
+        <table class="table table-striped table-bordered table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Phone Number</th>
+                <th>Operator</th>
+                <th>SimType</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Stocked</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="simcard : ${simcards}">
+                <td th:text="${simcard.id}"></td>
+                <td th:text="${simcard.phonenumber}"></td>
+                <td th:text="${simcard.operator}"></td>
+                <td th:text="${simcard.simType}"></td>
+                <td th:text="${simcard.price}"></td>
+                <td th:text="${simcard.status}"></td>
+                <td th:text="${simcard.stocked}"></td>
+                <td>
+                    <a th:href="@{/simcards/edit/{id}(id=${simcard.id})}"
+                       class="btn btn-primary btn-sm">Edit</a>
+
+                    <a th:href="@{/simcards/delete/{id}(id=${simcard.id})}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

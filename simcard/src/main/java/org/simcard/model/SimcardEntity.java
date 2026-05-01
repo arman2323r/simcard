@@ -4,7 +4,11 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 @Entity(name = "SimcardEntity")
 @Table(name = "simcard")
 public class SimcardEntity extends BaseEntity {
@@ -17,11 +21,11 @@ public class SimcardEntity extends BaseEntity {
     private String phonenumber;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "operetor", columnDefinition = "varchar(10)" , nullable = false)
+    @Column(name = "operetor", columnDefinition = "varchar(12)" , nullable = false)
     private Operator operator;
 
     @Enumerated(EnumType.STRING)
-    @Column(name ="sim_tyoe",columnDefinition = "varchar(8)", nullable = false)
+    @Column(name ="sim_type",columnDefinition = "varchar(8)", nullable = false)
     private Type simType;
 
     @Column(name = "price")
@@ -32,4 +36,7 @@ public class SimcardEntity extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(name = "status", columnDefinition = "varchar(9)",nullable = false)
     private Status status;
+
+    @Column(name = "stock", columnDefinition = "boolean",nullable = false)
+    private boolean stocked;
 }

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simcard Form</title>
+
+    <!-- Bootstrap -->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+
+        <h3 class="mb-4">Simcard Form</h3>
+
+        <form th:action="@{/simcards/save}"
+              th:object="${simcard}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="text" class="form-control" th:field="*{phonenumber}">
+                <div class="text-danger" th:errors="*{phonenumber}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Operator</label>
+                <select class="form-control" th:field="*{operator}" >
+                    <option value=""></option>
+                    <option value="HAMRAH_AVAL">HamrahAval</option>
+                    <option value="IRANCELL">IranCell</option>
+                    <option value="RIGHTEL">Rightel</option>
+                </select>
+<!--                <input type="text" class="form-control" th:field="*{operator}">-->
+                <div class="text-danger" th:errors="*{operator}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">SimType</label>
+                <select class="form-control" th:field="*{simType}" >
+                    <option value=""></option>
+                    <option value="DAEMI">DAEMI</option>
+                    <option value="ETEBARI">ETEBARI</option>
+                </select>
+                <div class="text-danger" th:errors="*{simType}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input type="text" class="form-control" th:field="*{price}">
+                <div class="text-danger" th:errors="*{price}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">stock</label>
+                <select class="form-control" th:field="*{stocked}" >
+                    <option value=""></option>
+                    <option value="true">yes</option>
+                    <option value="false">no</option>
+                </select>
+
+                <div class="text-danger" th:errors="*{stocked}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -26,4 +26,6 @@ public class SimcardDto {
     private Long price;
 
     private Status status;
+
+    private Boolean stocked;
 }

@@ -2,6 +2,8 @@ package org.simcard.service;
 
 import org.simcard.dto.CustomerDto;
 import org.simcard.dto.SimcardDto;
+import org.simcard.model.SimcardEntity;
+import org.simcard.model.Status;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -17,4 +19,5 @@ public interface SimcardService {
 
     List<SimcardDto> findAll();
     Page<SimcardDto> findAll(Pageable pageable);
+    public List<SimcardDto> findByStatus(Status status);
 }

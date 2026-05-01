@@ -6,6 +6,7 @@ import org.simcard.mapper.CustomerMapper;
 import org.simcard.mapper.SimcardMapper;
 import org.simcard.model.CustomerEntity;
 import org.simcard.model.SimcardEntity;
+import org.simcard.model.Status;
 import org.simcard.repository.CustomerRepository;
 import org.simcard.repository.SimcardRepository;
 import org.springframework.data.domain.Page;
@@ -83,5 +84,12 @@ public class SimcardServiceImpl implements SimcardService {
     public Page<SimcardDto> findAll(Pageable pageable) {
         return simcardRepository.findAll(pageable)
                 .map(simcardMapper::toDto);
+    }
+
+    @Override
+    public List<SimcardDto> findByStatus(Status status) {
+        return simcardRepository.findByStatus(status).stream()
+                .map(simcardMapper::toDto)
+                .collect(Collectors.toList());
     }
 }
